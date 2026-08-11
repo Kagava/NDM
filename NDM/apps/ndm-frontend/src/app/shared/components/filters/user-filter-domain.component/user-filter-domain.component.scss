@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.domain-filter__options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.domain-filter__header {
+  position: sticky;
+  top: 0px;
+}
+
+.open-filter {
+  animation: slide-down 0.5s;
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0px);
+  }
+}
+
+.domain-filter {
+  display: flex;
+  flex-direction: column;
+  max-height: 200px;
+  width: 200px;
+  overflow-y: scroll;
+}
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}

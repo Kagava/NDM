@@ -1,0 +1,22 @@
+<div class="monitoring__container">
+  <div class="wrapper">
+    <div class="monitoring__content">
+      <div class="dashboard">
+        <app-vidget
+          [vidgetHeader]="deviceStatusVidgetTitle"
+          [vidgetContent]="deviceStatusCount()"
+          (outputRefreshData)="refreshDeviceData()"
+        ></app-vidget>
+
+        <app-vidget
+          [vidgetHeader]="userRolesVidgetTitle"
+          [vidgetContent]="userRolesCount()"
+          (outputRefreshData)="refreshUserData()"
+        ></app-vidget>
+      </div>
+      <a [routerLink]="'logs'" class="log-link"
+        ><div class="log-link__area">Просмотреть логи</div></a
+      >
+    </div>
+  </div>
+</div>

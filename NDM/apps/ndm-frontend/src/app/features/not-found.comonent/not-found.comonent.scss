@@ -1,0 +1,25 @@
+:host {
+  display: block;
+}
+
+.not-found-page {
+  width: 100dvw;
+  height: 100dvh;
+  background-color: rgb(237, 237, 237);
+  display: grid;
+  justify-content: center;
+  align-items: center;
+}
+
+.not-found-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.error-header {
+  -webkit-user-select: none;
+  font-size: 10rem;
+  color: rgb(159, 159, 159);
+}

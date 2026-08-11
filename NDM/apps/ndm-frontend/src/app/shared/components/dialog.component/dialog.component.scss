@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.dialog__component {
+  padding: 12px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+.dialog__header {
+  font-size: 2rem;
+}

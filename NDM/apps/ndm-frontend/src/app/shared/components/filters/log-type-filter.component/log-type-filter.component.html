@@ -1,0 +1,14 @@
+<div class="log-type-filter">
+  <div class="log-type-filter__header" (click)="toogleFilter()"><h4>Тип</h4></div>
+  @if (isFilterOpened()) {
+    <div class="log-type-filter__options" animate.enter="open-filter">
+      @for (role of logTypes; track role) {
+        <mat-checkbox
+          (change)="chooseRoleFiler(role)"
+          [checked]="inputUrlTypes()?.includes(role)"
+          >{{ role }}</mat-checkbox
+        >
+      }
+    </div>
+  }
+</div>

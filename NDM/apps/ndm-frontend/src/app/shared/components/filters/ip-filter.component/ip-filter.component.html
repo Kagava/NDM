@@ -1,0 +1,12 @@
+<div class="ip-filter">
+  <div class="ip-filter__header" (click)="toogleFilter()"><h4>IP</h4></div>
+  @if (isOpened()) {
+    <div class="ip-filter__options" animate.enter="open-filter">
+      @for (ip of ips; track ip) {
+        <mat-checkbox (change)="chooseIpFilter(ip)" [checked]="inputSelectedIp()?.includes(ip)"
+          >{{ ip }}
+        </mat-checkbox>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+.device-edit__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.device-edit__content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-direction: column;
+}
+
+.device-edit__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.device-edit__header {
+  width: fit-content;
+}
+
+.device-edit__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

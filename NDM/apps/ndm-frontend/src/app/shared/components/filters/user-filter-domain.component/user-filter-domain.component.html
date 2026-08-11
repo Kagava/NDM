@@ -1,0 +1,14 @@
+<div class="domain-filter">
+  <div class="domain-filter__header" (click)="toogleFilter()"><h4>Почта</h4></div>
+  @if (isFilterOpened()) {
+    <div class="domain-filter__options" animate.enter="open-filter">
+      @for (domain of domainList; track domain) {
+        <mat-checkbox
+          (change)="chooseDomainFiler(domain)"
+          [checked]="inputUrlDomains()?.includes(domain)"
+          >{{ domain }}</mat-checkbox
+        >
+      }
+    </div>
+  }
+</div>

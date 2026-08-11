@@ -1,0 +1,61 @@
+<div class="main">
+  <div class="table__buttons" *appAvailableParhDirective="isAvailablePath()">
+    <button matButton="elevated" (click)="createItem()" title="Добавить">
+      <mat-icon class="mat-icon" fontIcon="add"></mat-icon>
+    </button>
+  </div>
+  <div class="table__component">
+    @let data = inputData();
+    @if (data?.length != 0) {
+      <table>
+        @for (item of data; track $index) {
+          @if ($index === 0) {
+            <thead>
+              <th></th>
+              @for (key of item | appObjectKeysPipe; track key) {
+                @if (key !== 'id') {
+                  <th
+                    (click)="keySorting(key)"
+                    class="th"
+                    [class.th_highlight-light]="keySet[key] === 'ASC'"
+                    [class.th_highlight-dark]="keySet[key] === 'DESC'"
+                    [title]="`Сортировать по '${(key | appTableHeaderPipe)}'`"
+                  >
+                    {{ key | appTableHeaderPipe }}
+                  </th>
+                }
+              }
+            </thead>
+          }
+          <tr appTrHighlightDirective [index]="$index">
+            <td>{{ $index }}</td>
+            @for (field of item | keyvalue: null; track $index) {
+              @if (field.key !== 'id') {
+                <td class="table__body-cell">
+                  @if (dateFields.includes(field.key)) {
+                    {{ field.value | date }}
+                  } @else {
+                    {{ field.value }}
+                  }
+                </td>
+              }
+            }
+            <td *appAvailableParhDirective="isAvailablePath()">
+              <button matButton="elevated" (click)="editItem(item.id)" title="Редактировать">
+                <mat-icon class="mat-icon" fontIcon="build"></mat-icon>
+              </button>
+            </td>
+            <td *appAvailableParhDirective="isAvailablePath()">
+              <button matButton="elevated" (click)="deleteItem(item.id)" title="Удалить">
+                <mat-icon class="mat-icon" fontIcon="delete"></mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+        <div class="table_marker" appElementInView (visible)="emitLazyLoad($event)"></div>
+      </table>
+    } @else {
+      <h2 class="">По выбранным параметрам нет подходящих элементов</h2>
+    }
+  </div>
+</div>

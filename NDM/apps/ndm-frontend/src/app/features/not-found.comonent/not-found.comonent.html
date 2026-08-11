@@ -1,0 +1,13 @@
+<app-notifacator [inputData]="notifications()"></app-notifacator>
+<div class="not-found-page">
+  <div class="not-found-error">
+    <div class="error-header">
+      @if (notifications().code) {
+        {{ notifications().code }}
+      } @else {
+        404
+      }
+    </div>
+    <mat-spinner></mat-spinner>
+  </div>
+</div>

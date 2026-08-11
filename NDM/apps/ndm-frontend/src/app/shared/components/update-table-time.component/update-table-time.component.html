@@ -1,0 +1,13 @@
+<div class="update-component">
+  <mat-button-toggle-group
+    name="periodUpdate"
+    aria-label="Update Period"
+    [hideSingleSelectionIndicator]="true"
+    (change)="changePeriod($event)"
+  >
+    <mat-button-toggle value="-1" [checked]="inputDefaultChecked()">Отключено</mat-button-toggle>
+    @for (period of inpputPeriodArray(); track period) {
+      <mat-button-toggle [value]="period * 1000">{{ period }}</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+</div>

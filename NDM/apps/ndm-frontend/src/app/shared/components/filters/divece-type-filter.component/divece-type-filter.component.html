@@ -1,0 +1,14 @@
+<div class="device-type-filter">
+  <div class="device-type-filter__header" (click)="toogleFilter()"><h4>Тип</h4></div>
+  @if (isFilterOpened()) {
+    <div class="device-type-filter__options" animate.enter="open-filter">
+      @for (type of deviceTypeList; track type) {
+        <mat-checkbox
+          (change)="chooseTypeFilter(type)"
+          [checked]="inputSelectedTypes()?.includes(type)"
+          >{{ type }}</mat-checkbox
+        >
+      }
+    </div>
+  }
+</div>

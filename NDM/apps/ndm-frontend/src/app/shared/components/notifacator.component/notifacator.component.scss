@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+.notificator-content {
+  position: absolute;
+  width: fit-content;
+  padding: 5px;
+  bottom: 10px;
+  font-size: 1.8rem;
+  right: 20px;
+  background-color: rgb(237, 237, 237);
+}
+
+.leave-notification {
+  animation: slide-right 0.5s;
+}
+
+.enter-notification {
+  animation: slide-left 0.5s;
+}
+
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-right {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}

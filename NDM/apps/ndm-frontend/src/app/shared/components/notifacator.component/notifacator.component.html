@@ -1,0 +1,12 @@
+@if (isVisible()) {
+  <div
+    class="notificator-content"
+    animate.enter="enter-notification"
+    animate.leave="leave-notification"
+    appNotificationShadow
+    [statusCode]="inputData()!.code"
+  >
+    {{ inputData()!.notification }}
+    {{ inputData()!.code }}
+  </div>
+}

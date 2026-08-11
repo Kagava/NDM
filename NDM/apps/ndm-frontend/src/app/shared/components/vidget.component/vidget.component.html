@@ -1,0 +1,6 @@
+<div class="vidget">
+  <h3>{{ vidgetHeader() }}</h3>
+  <app-pie-diagram [inputData]="vidgetContent()"></app-pie-diagram>
+
+  <app-refresh-button (click)="refreshVidgetData()"></app-refresh-button>
+</div>

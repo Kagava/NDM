@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.user-edit__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-edit__content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-direction: column;
+}
+
+.user-edit__form {
+  flex-direction: column;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-edit__header {
+  width: fit-content;
+}
+
+.user-edit__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

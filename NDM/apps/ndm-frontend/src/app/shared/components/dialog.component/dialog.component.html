@@ -1,0 +1,21 @@
+<div class="dialog__component">
+  @switch (data.action) {
+    @case ('delete') {
+      <div class="dialog__header">Подтвердите удаление</div>
+      <div class="dialog__buttons">
+        <button matButton [mat-dialog-close]="false" cdkFocusInitial>Отменить</button>
+        <button matButton [mat-dialog-close]="true">Удалить</button>
+      </div>
+    }
+    @case ('leave') {
+      <div class="dialog__header">Подтвердите выход с формы</div>
+      <div class="dialog__buttons">
+        <button matButton [mat-dialog-close]="false" cdkFocusInitial>Остаться</button>
+        <button matButton [mat-dialog-close]="true">Уйти</button>
+      </div>
+    }
+    @default {
+      <button matButton [mat-dialog-close]="false">Отменить</button>
+    }
+  }
+</div>

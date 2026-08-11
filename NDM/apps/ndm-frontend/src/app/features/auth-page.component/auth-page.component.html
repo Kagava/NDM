@@ -1,0 +1,5 @@
+<app-notifacator [inputData]="loginError()"></app-notifacator>
+<app-auth-form
+  (successLogin)="loginHandlig($event)"
+  (errorLogin)="errorHandling($event)"
+></app-auth-form>

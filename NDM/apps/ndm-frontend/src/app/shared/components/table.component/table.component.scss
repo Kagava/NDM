@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+table {
+  position: relative;
+  font-size: 2rem;
+  border: 1px solid black;
+  border-spacing: 0;
+}
+
+thead {
+  position: sticky;
+  top: 0px;
+  background-color: rgb(253, 244, 233);
+}
+
+td,
+th {
+  padding: 3px;
+}
+
+mat-icon {
+  margin: 0px !important;
+  font-size: 2rem !important;
+  width: 2rem !important;
+  height: 2rem !important;
+}
+
+.th {
+  transition: background-color 0.3s ease-in-out;
+  &_highlight-light {
+    background-color: rgb(235, 252, 136);
+  }
+  &_highlight-dark {
+    background-color: rgb(98, 192, 255);
+  }
+}
+
+.main {
+  max-width: 1200px;
+  overflow: hidden;
+}
+
+.table__component {
+  max-height: 400px;
+  overflow: scroll;
+}
+
+table {
+  overflow: scroll;
+}
+
+.table_marker {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  bottom: -21px;
+  background-color: transparent;
+  z-index: 1;
+}
+
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+.stub {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  z-index: 20;
+  background-color: red;
+}

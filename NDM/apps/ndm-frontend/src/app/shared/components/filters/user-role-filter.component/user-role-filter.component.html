@@ -1,0 +1,14 @@
+<div class="user-role-filter">
+  <div class="user-role-filter__header" (click)="toogleFilter()"><h4>Роль</h4></div>
+  @if (isFilterOpened()) {
+    <div class="user-role-filter__options" animate.enter="open-filter">
+      @for (role of userRoles; track role) {
+        <mat-checkbox
+          (change)="chooseRoleFiler(role)"
+          [checked]="inputUrlRoles()?.includes(role)"
+          >{{ role }}</mat-checkbox
+        >
+      }
+    </div>
+  }
+</div>

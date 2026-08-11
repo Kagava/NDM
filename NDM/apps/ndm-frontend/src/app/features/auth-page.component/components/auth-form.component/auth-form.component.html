@@ -1,0 +1,20 @@
+<div class="auth-component">
+  <div class="auth-component__container">
+    <h2 class="auth-component__header">Вход</h2>
+    <form [formGroup]="form" class="auth-component__form" (submit)="tryLogin($event)">
+      <mat-form-field>
+        <mat-label>Login</mat-label>
+        <input matInput type="text" formControlName="login" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Password</mat-label><input matInput type="password" formControlName="password" />
+      </mat-form-field>
+      <div class="auth-component__buttons">
+        <button matButton="elevated" type="submit" [disabled]="form.invalid || isLogged()">
+          Вход
+        </button>
+        <button matButton="elevated" type="reset">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>

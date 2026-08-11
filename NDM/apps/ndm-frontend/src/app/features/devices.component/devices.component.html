@@ -1,0 +1,68 @@
+<app-notifacator [inputData]="notifications()"></app-notifacator>
+<div class="diveces__container">
+  <div class="wrapper devices__content">
+    <div class="search-bar__content">
+      <mat-form-field class="search-bar">
+        <mat-label>Search</mat-label>
+        <input
+          type="text"
+          placeholder="Pick one"
+          aria-label="Search"
+          matInput
+          [matAutocomplete]="auto"
+          (input)="searchInput()"
+          (keydown.enter)="straightSearchRequest(); searchInputField.blur()"
+          #searchInputField
+        />
+        <mat-autocomplete #auto="matAutocomplete">
+          @for (option of searchAuto(); track option) {
+            @for (kv of option | keyvalue; track kv) {
+              <span>{{ kv.key }}</span>
+              <mat-option [value]="kv.value" (onSelectionChange)="searchReqest(kv.value)">{{
+                kv.value
+              }}</mat-option>
+            }
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+      <button matButton="elevated" (click)="resetSearch()">Сбросить поиск</button>
+    </div>
+    <div class="filters">
+      <app-ip-filter
+        (outputSelectedIp)="filteringIp($event)"
+        [inputSelectedIp]="filterOptions.ip"
+      ></app-ip-filter>
+      <app-divece-type-filter
+        (outputSelectedTypes)="filteringType($event)"
+        [inputSelectedTypes]="filterOptions.type"
+      ></app-divece-type-filter>
+      <app-device-status-filter
+        (outputSelectedTypes)="filteringStatus($event)"
+        [inputSelectedTypes]="filterOptions.status"
+      ></app-device-status-filter>
+      <app-device-date-begin-filter
+        (outputSelectedDate)="filteringBeginDate($event)"
+        [inputSelectedDate]="filterOptions.date_start"
+      ></app-device-date-begin-filter>
+      <app-device-date-end-filter
+        (outputSelectedDate)="filteringEndDate($event)"
+        [inputSelectedDate]="filterOptions.date_end"
+      ></app-device-date-end-filter>
+      <button matButton="elevated" (click)="resetFilters()">Сбросить фильтры</button>
+    </div>
+    <div class="table">
+      <app-update-table-time
+        (outputPeriodTime)="changeAutoUpdate($event)"
+        [inpputPeriodArray]="periodArray"
+        [inputDefaultChecked]="defaultPeriod"
+      ></app-update-table-time>
+      <app-table
+        [inputData]="devices()"
+        [inputSortingKeys]="sortingOptions"
+        (outputDeleteItem)="deleteDevice($event)"
+        (outputKeySorting)="devicesSorting($event)"
+        (outputLazyLoading)="lazyLoading()"
+      ></app-table>
+    </div>
+  </div>
+</div>

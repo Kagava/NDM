@@ -1,0 +1,56 @@
+<app-notifacator [inputData]="notifications()"></app-notifacator>
+<div class="users__container">
+  <div class="wrapper user__content">
+    <div class="search-bar__content">
+      <mat-form-field class="search-bar">
+        <mat-label>Search</mat-label>
+        <input
+          type="text"
+          placeholder="Pick one"
+          aria-label="Search"
+          matInput
+          [matAutocomplete]="auto"
+          (input)="searchInput()"
+          (keydown.enter)="straightSearchRequest(); searchInputField.blur()"
+          #searchInputField
+        />
+        <mat-autocomplete #auto="matAutocomplete">
+          @for (option of searchAuto(); track option) {
+            @for (kv of option | keyvalue; track kv) {
+              <span>{{ kv.key }}</span>
+              <mat-option [value]="kv.value" (onSelectionChange)="searchReqest(kv.value)">{{
+                kv.value
+              }}</mat-option>
+            }
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+      <button matButton="elevated" (click)="resetSearch()">Сбросить поиск</button>
+    </div>
+    <div class="filters">
+      <app-user-role-filter
+        (outputSelectedRoles)="filteringRole($event)"
+        [inputUrlRoles]="filterOptions.role"
+      ></app-user-role-filter>
+      <app-user-filter-domain
+        (outputSelectedDomains)="filteringDomain($event)"
+        [inputUrlDomains]="filterOptions.domain"
+      ></app-user-filter-domain>
+      <button matButton="elevated" (click)="resetFilters()">Сбросить фильтры</button>
+    </div>
+    <div class="table">
+      <app-update-table-time
+        (outputPeriodTime)="changeAutoUpdate($event)"
+        [inpputPeriodArray]="periodArray"
+        [inputDefaultChecked]="defaultPeriod"
+      ></app-update-table-time>
+      <app-table
+        [inputData]="users()"
+        [inputSortingKeys]="sortingOptions"
+        (outputDeleteItem)="deleteUser($event)"
+        (outputKeySorting)="userSorting($event)"
+        (outputLazyLoading)="lazyLoading()"
+      ></app-table>
+    </div>
+  </div>
+</div>

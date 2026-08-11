@@ -1,0 +1,19 @@
+<div class="device-end-date-filter">
+  <div class="device-end-date-filter__header" (click)="toogleFilter()"><h4>Дата До:</h4></div>
+  @if (isFilterOpened()) {
+    <div class="device-end-date-filter__options" animate.enter="open-filter">
+      <mat-form-field>
+        <mat-label>Choose a date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="picker"
+          (dateChange)="chooseDateEndFilter($event)"
+          [value]="inputSelectedDate()"
+        />
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+  }
+</div>

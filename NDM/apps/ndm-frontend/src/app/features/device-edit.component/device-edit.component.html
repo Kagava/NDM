@@ -1,0 +1,54 @@
+<app-notifacator [inputData]="notifications()"></app-notifacator>
+<div class="device-edit__container">
+  <div class="wrapper device-edit__content">
+    <h2 class="device-form__header">{{ formTitle }}</h2>
+    <form [formGroup]="form" class="device-edit__form" (submit)="deviceAction()">
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input matInput type="text" formControlName="name" />
+        <mat-error>
+          {{ form.get('name')?.errors | appFormErrorHandlerPipe }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>ipAddress</mat-label>
+        <input matInput type="text" formControlName="ipAddress" />
+        <mat-error>
+          {{ form.get('ipAddress')?.errors | appFormErrorHandlerPipe }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Type</mat-label>
+        <mat-select formControlName="type">
+          @for (option of devicesTypes; track option) {
+            <mat-option [value]="option">{{ option | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          @for (option of devicesStatus; track option) {
+            <mat-option [value]="option">{{ option | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Description</mat-label>
+        <input matInput type="text" formControlName="description" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Error</mat-label>
+        <input matInput type="text" formControlName="error" />
+      </mat-form-field>
+      <div class="device-edit__buttons">
+        <button matButton="elevated" type="submit" [disabled]="form.invalid || isRequesting()">
+          {{ formSubmitButton }}
+        </button>
+        <button matButton="elevated" type="button" (click)="resetDeviceForm()">
+          Отчистить форму
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

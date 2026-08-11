@@ -1,0 +1,43 @@
+<app-notifacator [inputData]="notifications()"></app-notifacator>
+<div class="user-edit__container">
+  <div class="wrapper user-edit__content">
+    <h2 class="user-edit__header">{{ formTitle }}</h2>
+    <form [formGroup]="form" action="" class="user-edit__form" (submit)="usersAction()">
+      <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" />
+        <mat-error>
+          {{ form.get('email')?.errors | appFormErrorHandlerPipe }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Login</mat-label>
+        <input matInput formControlName="login" type="text" />
+        <mat-error>
+          {{ form.get('login')?.errors | appFormErrorHandlerPipe }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="text" />
+        <mat-error>
+          {{ form.get('password')?.errors | appFormErrorHandlerPipe }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Role</mat-label>
+        <mat-select formControlName="role">
+          @for (role of userRoles; track role) {
+            <mat-option [value]="role">{{ role | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <div class="user-edit__buttons">
+        <button matButton="elevated" type="submit" [disabled]="form.invalid || isRequesting()">
+          {{ formSubbmitButton }}
+        </button>
+        <button matButton="elevated" type="reset">Отчистить форму</button>
+      </div>
+    </form>
+  </div>
+</div>

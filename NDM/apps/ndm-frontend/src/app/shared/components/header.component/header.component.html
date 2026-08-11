@@ -1,0 +1,93 @@
+<div class="header">
+  <div class="wrapper">
+    <div class="header__container">
+      <div class="header__icon">
+        <button matButton="elevated" (click)="goBack()">
+          <mat-icon>backspace</mat-icon>
+        </button>
+      </div>
+      <nav class="header__navigation">
+        <ul class="header__navigation-list">
+          <li class="navigation-list__item">
+            <a
+              [routerLink]="'users'"
+              [routerLinkActive]="'active-link'"
+              class="navigation-list__link"
+              *appRoleShowDirective="['admin']"
+              >Пользователи</a
+            >
+          </li>
+          <li class="navigation-list__item">
+            <a
+              [routerLink]="'devices'"
+              [routerLinkActive]="'active-link'"
+              class="navigation-list__link"
+              *appRoleShowDirective="['admin', 'operator']"
+              >Устройства</a
+            >
+          </li>
+          <li class="navigation-list__item">
+            <a
+              [routerLink]="'monitoring'"
+              [routerLinkActive]="'active-link'"
+              class="navigation-list__link"
+              >Мониторинг</a
+            >
+          </li>
+          <li class="navigation-list__item">
+            <span (click)="logout()" class="navigation-list__link"> Выход </span>
+          </li>
+        </ul>
+      </nav>
+      <div class="burger">
+        <div class="burger__icon" (click)="toogleBurgerNavigation()" [class.open]="isOpen()">
+          <span class="burger__line"></span>
+        </div>
+        @if (isOpen()) {
+          <div
+            class="curtain"
+            (click)="toogleBurgerNavigation()"
+            animate.enter="scale-burger"
+          ></div>
+          <nav
+            class="burger__navigation"
+            animate.enter="scale-burger"
+            (click)="toogleBurgerNavigation()"
+          >
+            <ul class="burger__navigation-list">
+              <li class="burger-navigation-list__item">
+                <a
+                  [routerLink]="'users'"
+                  [routerLinkActive]="'burger-active-link'"
+                  class="burger-navigation-list__link"
+                  *appRoleShowDirective="['admin']"
+                  >Пользователи</a
+                >
+              </li>
+              <li class="burger-navigation-list__item">
+                <a
+                  [routerLink]="'devices'"
+                  [routerLinkActive]="'burger-active-link'"
+                  class="burger-navigation-list__link"
+                  *appRoleShowDirective="['admin', 'operator']"
+                  >Устройства</a
+                >
+              </li>
+              <li class="burger-navigation-list__item">
+                <a
+                  [routerLink]="'monitoring'"
+                  [routerLinkActive]="'burger-active-link'"
+                  class="burger-navigation-list__link"
+                  >Мониторинг</a
+                >
+              </li>
+              <li class="burger-navigation-list__item">
+                <span (click)="logout()" class="burger-navigation-list__link"> Выход </span>
+              </li>
+            </ul>
+          </nav>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div class="device-status-filter">
+  <div class="device-status-filter__header" (click)="toogleFilter()"><h4>Статус</h4></div>
+  @if (isFilterOpened()) {
+    <div class="device-status-filter__options" animate.enter="open-filter">
+      @for (status of deviceStatusesList; track status) {
+        <mat-checkbox
+          (change)="chooseStatusFilter(status)"
+          [checked]="inputSelectedTypes()?.includes(status)"
+          >{{ status }}</mat-checkbox
+        >
+      }
+    </div>
+  }
+</div>
